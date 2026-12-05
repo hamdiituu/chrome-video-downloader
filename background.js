@@ -1,10 +1,5 @@
 import { sanitizeName } from './lib.js';
 
-// ---------------------------------------------------------------------------
-// Yardımcılar
-// ---------------------------------------------------------------------------
-
-/** Okuma-değiştirme-yazma işlemlerini sıraya sokar (yarış durumlarını önler). */
 function serial() {
   let q = Promise.resolve();
   return (fn) => (q = q.catch(() => {}).then(fn));
@@ -24,10 +19,6 @@ const SKIP_EXT = /\.(ts|m4s|m4a|aac|mp3|vtt|srt|key)$/;
 const MIN_FILE_SIZE = 100 * 1024;
 const MAX_PER_TAB = 30;
 const MAX_HISTORY = 200;
-
-// ---------------------------------------------------------------------------
-// Sekme başına algılanan medya
-// ---------------------------------------------------------------------------
 
 const tabKey = (tabId) => `tab:${tabId}`;
 
@@ -79,7 +70,6 @@ chrome.webRequest.onHeadersReceived.addListener(
   (details) => {
     if (details.tabId < 0) return;
 
-    // Gerçek sayfa geçişinde o sekmenin listesini sıfırla.
     if (details.type === 'main_frame') {
       mediaQ(async () => {
         await chrome.storage.session.remove(tabKey(details.tabId));
@@ -113,15 +103,10 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   mediaQ(() => chrome.storage.session.remove(tabKey(tabId)));
 });
 
-// ---------------------------------------------------------------------------
-// Geçmiş
-// ---------------------------------------------------------------------------
-
 async function getHistory() {
   return (await chrome.storage.local.get('history')).history || [];
 }
 
-/** fn geçmiş dizisini yerinde değiştirebilir ya da yeni bir dizi döndürebilir. */
 function updateHistory(fn) {
   return histQ(async () => {
     const history = await getHistory();
@@ -137,10 +122,6 @@ function patchEntry(id, patch) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Offscreen belge (HLS parçalarını birleştirip blob üretir)
-// ---------------------------------------------------------------------------
-
 let offscreenReady = null;
 
 function ensureOffscreen() {
@@ -149,7 +130,7 @@ function ensureOffscreen() {
       await chrome.offscreen.createDocument({
         url: 'offscreen.html',
         reasons: ['BLOBS'],
-        justification: 'HLS video parçalarını indirip tek dosyada birleştirmek için.',
+        justification: 'Downloads HLS video segments and merges them into a single file.',
       });
     }
   })().finally(() => {
@@ -164,7 +145,6 @@ function toOffscreen(msg) {
 
 const isActiveHls = (e) => e.kind === 'hls' && e.state === 'downloading';
 
-/** Aktif HLS işi kalmadıysa offscreen belgeyi kapatır (blob'lar da serbest kalır). */
 async function cleanupOffscreen(revokeUrl) {
   const history = await getHistory();
   if (history.some(isActiveHls)) {
@@ -173,10 +153,6 @@ async function cleanupOffscreen(revokeUrl) {
   }
   if (await chrome.offscreen.hasDocument()) await chrome.offscreen.closeDocument().catch(() => {});
 }
-
-// ---------------------------------------------------------------------------
-// İndirme
-// ---------------------------------------------------------------------------
 
 async function startDownload(msg) {
   const baseName = sanitizeName(msg.name);
@@ -236,7 +212,7 @@ chrome.downloads.onChanged.addListener((delta) => {
     } else if (delta.state.current === 'interrupted') {
       const err = delta.error?.current || '';
       e.state = err === 'USER_CANCELED' ? 'cancelled' : 'error';
-      if (e.state === 'error') e.error = err || 'İndirme kesildi';
+      if (e.state === 'error') e.error = err || 'errDownloadInterrupted';
     } else {
       return;
     }
@@ -247,23 +223,18 @@ chrome.downloads.onChanged.addListener((delta) => {
   });
 });
 
-/** Tarayıcı/uzantı yeniden başladığında yarım kalan HLS işlerini işaretle. */
 function markInterrupted() {
   updateHistory((h) => {
     for (const e of h) {
       if (isActiveHls(e) && e.downloadId == null) {
         e.state = 'error';
-        e.error = 'Yarıda kesildi';
+        e.error = 'errInterruptedRestart';
       }
     }
   });
 }
 chrome.runtime.onStartup.addListener(markInterrupted);
 chrome.runtime.onInstalled.addListener(markInterrupted);
-
-// ---------------------------------------------------------------------------
-// Mesajlar
-// ---------------------------------------------------------------------------
 
 const handlers = {
   'get-media': (msg) => getTabMedia(msg.tabId),
@@ -293,8 +264,6 @@ const handlers = {
     await updateHistory(() => []);
     await cleanupOffscreen();
   },
-
-  // --- offscreen belgeden gelenler ---
 
   'hls-progress': (msg) =>
     chrome.storage.session.set({ [`progress:${msg.id}`]: { done: msg.done, total: msg.total } }),

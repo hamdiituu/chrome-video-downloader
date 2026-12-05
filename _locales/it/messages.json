@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "Scarica video"
+  },
+  "extDescription": {
+    "message": "Rileva i video nella pagina. Scegli formato e risoluzione, rinomina il file e scaricalo. Tiene una cronologia dei download."
+  },
+  "tabVideos": {
+    "message": "Video"
+  },
+  "tabHistory": {
+    "message": "Cronologia"
+  },
+  "refresh": {
+    "message": "Aggiorna"
+  },
+  "refreshTitle": {
+    "message": "Analizza di nuovo la pagina"
+  },
+  "scanning": {
+    "message": "Analisi della pagina…"
+  },
+  "clearHistory": {
+    "message": "Cancella cronologia"
+  },
+  "historyEmpty": {
+    "message": "Ancora nessun download."
+  },
+  "noActiveTab": {
+    "message": "Nessuna scheda attiva trovata."
+  },
+  "noVideos": {
+    "message": "Nessun video trovato in questa pagina. Avvia la riproduzione del video, poi fai clic su “Aggiorna”."
+  },
+  "fileName": {
+    "message": "Nome file"
+  },
+  "labelFormat": {
+    "message": "Formato"
+  },
+  "labelQuality": {
+    "message": "Risoluzione"
+  },
+  "download": {
+    "message": "Scarica"
+  },
+  "qualityOriginal": {
+    "message": "Originale"
+  },
+  "warnSeparateAudio": {
+    "message": "L’audio di questo stream è su una traccia separata: il file scaricato potrebbe essere senza audio."
+  },
+  "warnDrm": {
+    "message": "Questo stream è protetto da DRM e non può essere scaricato."
+  },
+  "warnLive": {
+    "message": "Diretta: verrà scaricata solo la parte trasmessa finora."
+  },
+  "statusDownloading": {
+    "message": "Download in corso…"
+  },
+  "statusDownloadingProgress": {
+    "message": "Download in corso… $1"
+  },
+  "statusSaving": {
+    "message": "Salvataggio…"
+  },
+  "statusComplete": {
+    "message": "Completato"
+  },
+  "statusCancelled": {
+    "message": "Annullato"
+  },
+  "statusError": {
+    "message": "Errore: $1"
+  },
+  "historyCount_one": {
+    "message": "$1 download"
+  },
+  "historyCount_other": {
+    "message": "$1 download"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "showInFolder": {
+    "message": "Mostra nella cartella"
+  },
+  "sourcePage": {
+    "message": "Pagina di origine"
+  },
+  "removeFromHistory": {
+    "message": "Rimuovi dalla cronologia"
+  },
+  "confirmClearHistory": {
+    "message": "Cancellare tutta la cronologia dei download? (I file scaricati non verranno eliminati.)"
+  },
+  "errUnknown": {
+    "message": "sconosciuto"
+  },
+  "errDownloadInterrupted": {
+    "message": "Download interrotto"
+  },
+  "errInterruptedRestart": {
+    "message": "Interrotto perché il browser è stato riavviato"
+  },
+  "errNoStream": {
+    "message": "Nessuno stream trovato"
+  },
+  "errNoSegments": {
+    "message": "La playlist non contiene segmenti video"
+  },
+  "errDrm": {
+    "message": "Questo stream è protetto da DRM o da una crittografia non supportata"
+  },
+  "errInvalidPlaylist": {
+    "message": "Non è una playlist M3U8 valida"
+  }
+}

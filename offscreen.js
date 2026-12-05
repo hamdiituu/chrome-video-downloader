@@ -1,11 +1,9 @@
-// HLS akışlarını indirir: parçaları çeker, gerekiyorsa AES-128 çözer,
-// tek bir Blob'da birleştirir ve blob URL'sini arka plana bildirir.
 import { parsePlaylist } from './lib.js';
 import { defragment } from './mp4.js';
 
 const CONCURRENCY = 6;
 const RETRIES = 3;
-const jobs = new Map(); // id -> AbortController
+const jobs = new Map();
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const notify = (msg) => chrome.runtime.sendMessage(msg).catch(() => {});
@@ -36,11 +34,6 @@ function ivFor(segment) {
   return iv;
 }
 
-/**
- * MPEG-TS parçalarını (mux.js ile) parçalı MP4'e çevirir. Yeniden kodlama yok,
- * yalnızca kapsayıcı değişir. { init, frags } döner; çevrilemezse null
- * (çağıran .ts olarak kaydeder).
- */
 async function tsToFragments(parts) {
   const Transmuxer = globalThis.muxjs?.mp4?.Transmuxer || globalThis.muxjs?.Transmuxer;
   if (!Transmuxer) return null;
@@ -55,7 +48,7 @@ async function tsToFragments(parts) {
     for (let i = 0; i < parts.length; i++) {
       transmuxer.push(new Uint8Array(parts[i]));
       transmuxer.flush();
-      if (i % 20 === 19) await sleep(0); // mesajlar (iptal vb.) işlenebilsin
+      if (i % 20 === 19) await sleep(0);
     }
     return init && frags.length ? { init, frags } : null;
   } catch {
@@ -72,21 +65,19 @@ async function runJob(id, url) {
     let { text, url: finalUrl } = await fetchRetry(url, { signal, as: 'text' });
     let playlist = parsePlaylist(text, finalUrl);
 
-    // Ana liste geldiyse en yüksek bit hızlı akışı seç.
     if (playlist.type === 'master') {
       const best = [...playlist.variants].sort((a, b) => b.bandwidth - a.bandwidth)[0];
-      if (!best) throw new Error('Akış bulunamadı');
+      if (!best) throw new Error('errNoStream');
       ({ text, url: finalUrl } = await fetchRetry(best.url, { signal, as: 'text' }));
       playlist = parsePlaylist(text, finalUrl);
     }
 
     const { segments, container } = playlist;
-    if (!segments.length) throw new Error('Listede video parçası yok');
+    if (!segments.length) throw new Error('errNoSegments');
     if (segments.some((s) => s.key && s.key.method !== 'AES-128')) {
-      throw new Error('Bu yayın DRM / desteklenmeyen şifreleme ile korunuyor');
+      throw new Error('errDrm');
     }
 
-    // Şifre anahtarları ve init (MAP) parçaları: her biri bir kez indirilir.
     const keyCache = new Map();
     const getKey = (uri) => {
       if (!keyCache.has(uri)) {
@@ -134,7 +125,6 @@ async function runJob(id, url) {
     };
     await Promise.all(Array.from({ length: Math.min(CONCURRENCY, total) }, worker));
 
-    // Parçaları sırayla diz; init parçası değiştiği yerde araya ekle.
     let ordered = [];
     let ext = container;
     let prevMap = null;
@@ -147,8 +137,6 @@ async function runJob(id, url) {
       ordered.push(parts[i]);
     }
 
-    // Parçalı MP4'ü normal MP4'e çevir (süre ve tablolar başta olsun, her oynatıcıda açılsın).
-    // Başarısız olursa parçalı hâliyle kaydedilir.
     let fragmented = null;
     if (container === 'ts') {
       fragmented = await tsToFragments(ordered);

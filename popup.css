@@ -125,8 +125,6 @@ button.primary:disabled {
   cursor: default;
 }
 
-/* --- Video kartı --- */
-
 .card {
   margin-bottom: 10px;
   padding: 10px;
@@ -187,8 +185,9 @@ select:focus {
   font-size: 13px;
 }
 
-.controls button {
-  align-self: flex-end;
+.name-row button {
+  flex: none;
+  white-space: nowrap;
 }
 
 .meta {
@@ -205,8 +204,6 @@ select:focus {
   font-size: 11px;
   color: var(--warn);
 }
-
-/* --- Geçmiş --- */
 
 .history-head {
   display: flex;

@@ -1,0 +1,125 @@
+{
+  "extName": {
+    "message": "Загрузчик видео"
+  },
+  "extDescription": {
+    "message": "Находит видео на странице. Выберите формат и разрешение, измените имя файла и скачайте. Ведёт историю загрузок."
+  },
+  "tabVideos": {
+    "message": "Видео"
+  },
+  "tabHistory": {
+    "message": "История"
+  },
+  "refresh": {
+    "message": "Обновить"
+  },
+  "refreshTitle": {
+    "message": "Просканировать страницу заново"
+  },
+  "scanning": {
+    "message": "Сканирование страницы…"
+  },
+  "clearHistory": {
+    "message": "Очистить историю"
+  },
+  "historyEmpty": {
+    "message": "Пока ничего не скачано."
+  },
+  "noActiveTab": {
+    "message": "Активная вкладка не найдена."
+  },
+  "noVideos": {
+    "message": "На этой странице видео не найдено. Запустите воспроизведение и нажмите «Обновить»."
+  },
+  "fileName": {
+    "message": "Имя файла"
+  },
+  "labelFormat": {
+    "message": "Формат"
+  },
+  "labelQuality": {
+    "message": "Разрешение"
+  },
+  "download": {
+    "message": "Скачать"
+  },
+  "qualityOriginal": {
+    "message": "Исходное"
+  },
+  "warnSeparateAudio": {
+    "message": "Звук этой трансляции идёт отдельной дорожкой — скачанный файл может оказаться без звука."
+  },
+  "warnDrm": {
+    "message": "Эта трансляция защищена DRM, её нельзя скачать."
+  },
+  "warnLive": {
+    "message": "Прямой эфир: будет скачана только уже показанная часть."
+  },
+  "statusDownloading": {
+    "message": "Скачивание…"
+  },
+  "statusDownloadingProgress": {
+    "message": "Скачивание… $1"
+  },
+  "statusSaving": {
+    "message": "Сохранение…"
+  },
+  "statusComplete": {
+    "message": "Готово"
+  },
+  "statusCancelled": {
+    "message": "Отменено"
+  },
+  "statusError": {
+    "message": "Ошибка: $1"
+  },
+  "historyCount_one": {
+    "message": "$1 загрузка"
+  },
+  "historyCount_few": {
+    "message": "$1 загрузки"
+  },
+  "historyCount_many": {
+    "message": "$1 загрузок"
+  },
+  "historyCount_other": {
+    "message": "$1 загрузки"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "showInFolder": {
+    "message": "Показать в папке"
+  },
+  "sourcePage": {
+    "message": "Исходная страница"
+  },
+  "removeFromHistory": {
+    "message": "Удалить из истории"
+  },
+  "confirmClearHistory": {
+    "message": "Очистить всю историю загрузок? (Скачанные файлы не будут удалены.)"
+  },
+  "errUnknown": {
+    "message": "неизвестно"
+  },
+  "errDownloadInterrupted": {
+    "message": "Загрузка прервана"
+  },
+  "errInterruptedRestart": {
+    "message": "Прервано из-за перезапуска браузера"
+  },
+  "errNoStream": {
+    "message": "Поток не найден"
+  },
+  "errNoSegments": {
+    "message": "В плейлисте нет видеосегментов"
+  },
+  "errDrm": {
+    "message": "Трансляция защищена DRM или неподдерживаемым шифрованием"
+  },
+  "errInvalidPlaylist": {
+    "message": "Недопустимый плейлист M3U8"
+  }
+}

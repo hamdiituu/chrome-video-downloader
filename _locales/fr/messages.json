@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "Téléchargeur de vidéos"
+  },
+  "extDescription": {
+    "message": "Détecte les vidéos de la page. Choisissez le format et la résolution, renommez le fichier et téléchargez-le. Avec historique."
+  },
+  "tabVideos": {
+    "message": "Vidéos"
+  },
+  "tabHistory": {
+    "message": "Historique"
+  },
+  "refresh": {
+    "message": "Actualiser"
+  },
+  "refreshTitle": {
+    "message": "Analyser à nouveau la page"
+  },
+  "scanning": {
+    "message": "Analyse de la page…"
+  },
+  "clearHistory": {
+    "message": "Effacer l’historique"
+  },
+  "historyEmpty": {
+    "message": "Aucun téléchargement pour l’instant."
+  },
+  "noActiveTab": {
+    "message": "Aucun onglet actif trouvé."
+  },
+  "noVideos": {
+    "message": "Aucune vidéo trouvée sur cette page. Lancez la lecture de la vidéo, puis cliquez sur « Actualiser »."
+  },
+  "fileName": {
+    "message": "Nom du fichier"
+  },
+  "labelFormat": {
+    "message": "Format"
+  },
+  "labelQuality": {
+    "message": "Résolution"
+  },
+  "download": {
+    "message": "Télécharger"
+  },
+  "qualityOriginal": {
+    "message": "Originale"
+  },
+  "warnSeparateAudio": {
+    "message": "L’audio de ce flux est sur une piste séparée ; le fichier téléchargé risque d’être sans son."
+  },
+  "warnDrm": {
+    "message": "Ce flux est protégé par DRM et ne peut pas être téléchargé."
+  },
+  "warnLive": {
+    "message": "Direct : seule la partie diffusée jusqu’à présent sera téléchargée."
+  },
+  "statusDownloading": {
+    "message": "Téléchargement…"
+  },
+  "statusDownloadingProgress": {
+    "message": "Téléchargement… $1"
+  },
+  "statusSaving": {
+    "message": "Enregistrement…"
+  },
+  "statusComplete": {
+    "message": "Terminé"
+  },
+  "statusCancelled": {
+    "message": "Annulé"
+  },
+  "statusError": {
+    "message": "Erreur : $1"
+  },
+  "historyCount_one": {
+    "message": "$1 téléchargement"
+  },
+  "historyCount_other": {
+    "message": "$1 téléchargements"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "showInFolder": {
+    "message": "Afficher dans le dossier"
+  },
+  "sourcePage": {
+    "message": "Page source"
+  },
+  "removeFromHistory": {
+    "message": "Retirer de l’historique"
+  },
+  "confirmClearHistory": {
+    "message": "Effacer tout l’historique des téléchargements ? (Les fichiers téléchargés ne seront pas supprimés.)"
+  },
+  "errUnknown": {
+    "message": "inconnue"
+  },
+  "errDownloadInterrupted": {
+    "message": "Téléchargement interrompu"
+  },
+  "errInterruptedRestart": {
+    "message": "Interrompu suite au redémarrage du navigateur"
+  },
+  "errNoStream": {
+    "message": "Aucun flux trouvé"
+  },
+  "errNoSegments": {
+    "message": "La playlist ne contient aucun segment vidéo"
+  },
+  "errDrm": {
+    "message": "Ce flux est protégé par DRM ou par un chiffrement non pris en charge"
+  },
+  "errInvalidPlaylist": {
+    "message": "Playlist M3U8 non valide"
+  }
+}

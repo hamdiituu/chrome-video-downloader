@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "视频下载器"
+  },
+  "extDescription": {
+    "message": "检测页面中的视频。选择格式和分辨率、修改文件名后即可下载，并保存下载历史记录。"
+  },
+  "tabVideos": {
+    "message": "视频"
+  },
+  "tabHistory": {
+    "message": "历史记录"
+  },
+  "refresh": {
+    "message": "刷新"
+  },
+  "refreshTitle": {
+    "message": "重新扫描页面"
+  },
+  "scanning": {
+    "message": "正在扫描页面…"
+  },
+  "clearHistory": {
+    "message": "清除历史记录"
+  },
+  "historyEmpty": {
+    "message": "还没有下载任何内容。"
+  },
+  "noActiveTab": {
+    "message": "未找到活动标签页。"
+  },
+  "noVideos": {
+    "message": "此页面上未找到视频。请先播放视频，然后点击“刷新”。"
+  },
+  "fileName": {
+    "message": "文件名"
+  },
+  "labelFormat": {
+    "message": "格式"
+  },
+  "labelQuality": {
+    "message": "分辨率"
+  },
+  "download": {
+    "message": "下载"
+  },
+  "qualityOriginal": {
+    "message": "原始"
+  },
+  "warnSeparateAudio": {
+    "message": "此视频流的音频位于单独的音轨中，下载的文件可能没有声音。"
+  },
+  "warnDrm": {
+    "message": "此视频流受 DRM 保护，无法下载。"
+  },
+  "warnLive": {
+    "message": "直播：只会下载到目前为止已播出的部分。"
+  },
+  "statusDownloading": {
+    "message": "正在下载…"
+  },
+  "statusDownloadingProgress": {
+    "message": "正在下载… $1"
+  },
+  "statusSaving": {
+    "message": "正在保存…"
+  },
+  "statusComplete": {
+    "message": "已完成"
+  },
+  "statusCancelled": {
+    "message": "已取消"
+  },
+  "statusError": {
+    "message": "错误：$1"
+  },
+  "historyCount_one": {
+    "message": "$1 个下载"
+  },
+  "historyCount_other": {
+    "message": "$1 个下载"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "showInFolder": {
+    "message": "在文件夹中显示"
+  },
+  "sourcePage": {
+    "message": "来源页面"
+  },
+  "removeFromHistory": {
+    "message": "从历史记录中移除"
+  },
+  "confirmClearHistory": {
+    "message": "要清除全部下载历史记录吗？（已下载的文件不会被删除。）"
+  },
+  "errUnknown": {
+    "message": "未知"
+  },
+  "errDownloadInterrupted": {
+    "message": "下载已中断"
+  },
+  "errInterruptedRestart": {
+    "message": "因浏览器重启而中断"
+  },
+  "errNoStream": {
+    "message": "未找到视频流"
+  },
+  "errNoSegments": {
+    "message": "播放列表中没有视频片段"
+  },
+  "errDrm": {
+    "message": "此视频流受 DRM 或不支持的加密保护"
+  },
+  "errInvalidPlaylist": {
+    "message": "不是有效的 M3U8 播放列表"
+  }
+}

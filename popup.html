@@ -1,31 +1,31 @@
 <!doctype html>
-<html lang="tr">
+<html>
   <head>
     <meta charset="utf-8" />
-    <title>Video İndirici</title>
+    <title data-i18n="extName">Video Downloader</title>
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
     <header>
       <nav class="tabs" role="tablist">
-        <button class="tab active" data-view="videos" role="tab">Videolar</button>
-        <button class="tab" data-view="history" role="tab">Geçmiş</button>
+        <button class="tab active" data-view="videos" role="tab" data-i18n="tabVideos">Videos</button>
+        <button class="tab" data-view="history" role="tab" data-i18n="tabHistory">History</button>
       </nav>
-      <button id="refresh" class="ghost" title="Sayfayı yeniden tara">Yenile</button>
+      <button id="refresh" class="ghost" data-i18n="refresh" data-i18n-title="refreshTitle">Refresh</button>
     </header>
 
     <main>
       <section id="videos" class="view">
-        <p class="hint" id="videos-status">Sayfa taranıyor…</p>
+        <p class="hint" id="videos-status" data-i18n="scanning">Scanning the page…</p>
         <div id="video-list"></div>
       </section>
 
       <section id="history" class="view" hidden>
         <div class="history-head">
           <span id="history-count" class="muted"></span>
-          <button id="clear-history" class="ghost danger">Geçmişi temizle</button>
+          <button id="clear-history" class="ghost danger" data-i18n="clearHistory">Clear history</button>
         </div>
-        <p class="hint" id="history-empty" hidden>Henüz bir şey indirilmedi.</p>
+        <p class="hint" id="history-empty" hidden data-i18n="historyEmpty">Nothing downloaded yet.</p>
         <div id="history-list"></div>
       </section>
     </main>

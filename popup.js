@@ -3,6 +3,22 @@ import { parsePlaylist, sanitizeName } from './lib.js';
 const $ = (sel) => document.querySelector(sel);
 const send = (msg) => chrome.runtime.sendMessage(msg);
 
+const LANG = chrome.i18n.getUILanguage();
+const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
+
+function plural(key, n) {
+  const form = new Intl.PluralRules(LANG).select(n);
+  return chrome.i18n.getMessage(`${key}_${form}`, [String(n)]) || t(`${key}_other`, n);
+}
+
+const errorText = (err) => (/^err[A-Z]\w*$/.test(err || '') ? t(err) : err || t('errUnknown'));
+
+function localizePage() {
+  document.documentElement.lang = LANG;
+  for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+  for (const node of document.querySelectorAll('[data-i18n-title]')) node.title = t(node.dataset.i18nTitle);
+}
+
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children.filter((c) => c != null));
@@ -11,14 +27,23 @@ function el(tag, props = {}, ...children) {
 
 function fmtSize(bytes) {
   if (!bytes) return '';
-  const units = ['B', 'KB', 'MB', 'GB'];
+  const units = ['byte', 'kilobyte', 'megabyte', 'gigabyte'];
   let i = 0;
   while (bytes >= 1024 && i < units.length - 1) {
     bytes /= 1024;
     i++;
   }
-  return `${bytes.toFixed(bytes >= 100 || i === 0 ? 0 : 1)} ${units[i]}`;
+  return new Intl.NumberFormat(LANG, {
+    style: 'unit',
+    unit: units[i],
+    maximumFractionDigits: bytes >= 100 || i === 0 ? 0 : 1,
+  }).format(bytes);
 }
+
+const fmtBitrate = (bps) =>
+  new Intl.NumberFormat(LANG, { style: 'unit', unit: 'megabit-per-second', maximumFractionDigits: 1 }).format(bps / 1e6);
+
+const fmtPercent = (ratio) => new Intl.NumberFormat(LANG, { style: 'percent' }).format(ratio);
 
 function fmtDuration(sec) {
   if (!sec) return '';
@@ -37,10 +62,6 @@ function hostOf(url) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Sekmeler
-// ---------------------------------------------------------------------------
-
 function showView(name) {
   for (const t of document.querySelectorAll('.tab')) t.classList.toggle('active', t.dataset.view === name);
   $('#videos').hidden = name !== 'videos';
@@ -49,11 +70,6 @@ function showView(name) {
 }
 for (const t of document.querySelectorAll('.tab')) t.addEventListener('click', () => showView(t.dataset.view));
 
-// ---------------------------------------------------------------------------
-// Videoları bulma
-// ---------------------------------------------------------------------------
-
-/** Sayfaya enjekte edilir: <video> öğelerinin kaynaklarını toplar. */
 function scanPage() {
   const out = [];
   for (const v of document.querySelectorAll('video')) {
@@ -87,7 +103,6 @@ function fileFormat(url, type = '') {
   return ext;
 }
 
-/** TS parçalı yayınlar indirilirken MP4'e çevrilir. */
 const outExt = (container) => (container === 'ts' ? 'mp4' : container);
 
 async function fetchPlaylist(url) {
@@ -96,10 +111,6 @@ async function fetchPlaylist(url) {
   return parsePlaylist(await res.text(), res.url);
 }
 
-/**
- * Algılanan istekleri ve sayfadaki <video> öğelerini kartlara dönüştürür.
- * Kart: { source, duration, warning, variants: [{ kind, url, format, ext, height, size, bandwidth }] }
- */
 async function buildCards(detected, domVideos) {
   const cards = [];
   const usedFiles = new Set();
@@ -111,7 +122,6 @@ async function buildCards(detected, domVideos) {
     return { kind: 'file', url, format: ext.toUpperCase(), ext, height: height || 0, size: sizeOf.get(url) || 0 };
   };
 
-  // 1) Sayfadaki <video> öğeleri (birden çok <source> = birden çok format)
   for (const v of domVideos) {
     const variants = [];
     for (const { url, type } of v.urls) {
@@ -124,7 +134,6 @@ async function buildCards(detected, domVideos) {
     if (variants.length) cards.push({ source: hostOf(variants[0].url), duration: v.duration, variants });
   }
 
-  // 2) Ağ isteklerinden yakalanan, sayfada öğesi olmayan dosyalar
   for (const m of detected) {
     if (m.kind === 'file' && !usedFiles.has(m.url)) {
       usedFiles.add(m.url);
@@ -132,7 +141,6 @@ async function buildCards(detected, domVideos) {
     }
   }
 
-  // 3) HLS akışları
   const parsed = await Promise.all(
     [...hlsUrls].slice(0, 12).map(async (url) => {
       try {
@@ -147,7 +155,6 @@ async function buildCards(detected, domVideos) {
   const referenced = new Set(masters.flatMap((m) => m.playlist.variants.map((v) => v.url)));
 
   for (const { url, playlist } of masters) {
-    // Kapsayıcıyı (ts / mp4) ve süreyi öğrenmek için ilk akışa bak.
     let container = 'ts';
     let duration = 0;
     const known = lists.find((l) => l.url === playlist.variants[0].url)?.playlist;
@@ -173,7 +180,7 @@ async function buildCards(detected, domVideos) {
       duration,
       variants,
       warning: playlist.variants.some((v) => v.separateAudio)
-        ? 'Bu yayında ses ayrı bir akışta; inen dosya sessiz olabilir.'
+        ? t('warnSeparateAudio')
         : null,
     });
   }
@@ -195,10 +202,10 @@ async function buildCards(detected, domVideos) {
         },
       ],
       warning: encrypted
-        ? 'Bu yayın DRM ile korunuyor; indirilemez.'
+        ? t('warnDrm')
         : playlist.endList
           ? null
-          : 'Canlı yayın: yalnızca şu ana kadarki bölüm indirilir.',
+          : t('warnLive'),
     });
   }
 
@@ -206,18 +213,18 @@ async function buildCards(detected, domVideos) {
 }
 
 function qualityLabel(v) {
-  const parts = [v.height ? `${v.height}p` : 'Orijinal'];
+  const parts = [v.height ? `${v.height}p` : t('qualityOriginal')];
   if (v.size) parts.push(fmtSize(v.size));
-  else if (v.bandwidth) parts.push(`${(v.bandwidth / 1e6).toFixed(1)} Mbps`);
+  else if (v.bandwidth) parts.push(fmtBitrate(v.bandwidth));
   return parts.join(' · ');
 }
 
 function renderCard(card, defaultName, tab) {
-  const nameInput = el('input', { type: 'text', value: defaultName, spellcheck: false, title: 'Dosya adı' });
+  const nameInput = el('input', { type: 'text', value: defaultName, spellcheck: false, title: t('fileName') });
   const extLabel = el('span', { className: 'ext' });
   const formatSel = el('select');
   const qualitySel = el('select');
-  const button = el('button', { className: 'primary', textContent: 'İndir' });
+  const button = el('button', { className: 'primary', textContent: t('download') });
 
   const formats = [...new Set(card.variants.map((v) => v.format))];
   for (const f of formats) formatSel.append(el('option', { value: f, textContent: f }));
@@ -245,7 +252,7 @@ function renderCard(card, defaultName, tab) {
       ext: v.ext,
       name: sanitizeName(nameInput.value),
       format: v.format,
-      quality: v.height ? `${v.height}p` : 'Orijinal',
+      quality: v.height ? `${v.height}p` : t('qualityOriginal'),
       pageUrl: tab.url,
       pageTitle: tab.title,
     });
@@ -257,13 +264,12 @@ function renderCard(card, defaultName, tab) {
   return el(
     'div',
     { className: 'card' },
-    el('div', { className: 'name-row' }, nameInput, extLabel),
+    el('div', { className: 'name-row' }, nameInput, extLabel, button),
     el(
       'div',
       { className: 'controls' },
-      el('label', {}, 'Format', formatSel),
-      el('label', {}, 'Çözünürlük', qualitySel),
-      button
+      el('label', {}, t('labelFormat'), formatSel),
+      el('label', {}, t('labelQuality'), qualitySel)
     ),
     meta ? el('div', { className: 'meta', textContent: meta }) : null,
     card.warning ? el('div', { className: 'warn', textContent: card.warning }) : null
@@ -275,11 +281,11 @@ async function loadVideos() {
   const list = $('#video-list');
   list.replaceChildren();
   status.hidden = false;
-  status.textContent = 'Sayfa taranıyor…';
+  status.textContent = t('scanning');
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab) {
-    status.textContent = 'Etkin sekme bulunamadı.';
+    status.textContent = t('noActiveTab');
     return;
   }
 
@@ -291,13 +297,11 @@ async function loadVideos() {
       func: scanPage,
     });
     domVideos = results.flatMap((r) => r.result || []);
-  } catch {
-    // chrome:// gibi erişilemeyen sayfalar
-  }
+  } catch {}
 
   const cards = await buildCards(Array.isArray(detected) ? detected : [], domVideos);
   if (!cards.length) {
-    status.textContent = 'Bu sayfada video bulunamadı. Videoyu oynatmaya başlayıp “Yenile”ye basın.';
+    status.textContent = t('noVideos');
     return;
   }
 
@@ -308,29 +312,30 @@ async function loadVideos() {
 
 $('#refresh').addEventListener('click', loadVideos);
 
-// ---------------------------------------------------------------------------
-// Geçmiş
-// ---------------------------------------------------------------------------
-
 let history = [];
 
-const STATUS_TEXT = {
-  downloading: 'İndiriliyor…',
-  complete: 'Tamamlandı',
-  cancelled: 'İptal edildi',
+const STATUS_KEY = {
+  downloading: 'statusDownloading',
+  complete: 'statusComplete',
+  cancelled: 'statusCancelled',
 };
 
 function renderHistory() {
   const list = $('#history-list');
   $('#history-empty').hidden = history.length > 0;
   $('#clear-history').hidden = history.length === 0;
-  $('#history-count').textContent = history.length ? `${history.length} indirme` : '';
+  $('#history-count').textContent = history.length ? plural('historyCount', history.length) : '';
 
   list.replaceChildren(
     ...history.map((e) => {
       const status = el('span', {
         className: `h-status ${e.state}`,
-        textContent: e.state === 'error' ? `Hata: ${e.error || 'bilinmiyor'}` : STATUS_TEXT[e.state] || e.state,
+        textContent:
+          e.state === 'error'
+            ? t('statusError', errorText(e.error))
+            : STATUS_KEY[e.state]
+              ? t(STATUS_KEY[e.state])
+              : e.state,
       });
       const sub = el(
         'div',
@@ -338,27 +343,27 @@ function renderHistory() {
         status,
         el('span', { textContent: [e.format, e.quality].filter(Boolean).join(' · ') }),
         el('span', {
-          textContent: new Date(e.time).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }),
+          textContent: new Date(e.time).toLocaleString(LANG, { dateStyle: 'short', timeStyle: 'short' }),
         })
       );
 
       if (e.state === 'downloading') {
-        const cancel = el('button', { className: 'link', textContent: 'İptal' });
+        const cancel = el('button', { className: 'link', textContent: t('cancel') });
         cancel.addEventListener('click', () => send({ type: 'cancel', id: e.id }));
         sub.append(cancel);
       }
       if (e.state === 'complete' && e.downloadId != null) {
-        const show = el('button', { className: 'link', textContent: 'Klasörde göster' });
+        const show = el('button', { className: 'link', textContent: t('showInFolder') });
         show.addEventListener('click', () => chrome.downloads.show(e.downloadId));
         sub.append(show);
       }
       if (/^https?:/.test(e.pageUrl)) {
         sub.append(
-          el('a', { href: e.pageUrl, target: '_blank', rel: 'noreferrer', textContent: 'Kaynak sayfa', title: e.pageTitle })
+          el('a', { href: e.pageUrl, target: '_blank', rel: 'noreferrer', textContent: t('sourcePage'), title: e.pageTitle })
         );
       }
 
-      const remove = el('button', { className: 'h-remove', textContent: '×', title: 'Geçmişten kaldır' });
+      const remove = el('button', { className: 'h-remove', textContent: '×', title: t('removeFromHistory') });
       remove.addEventListener('click', () => send({ type: 'history-remove', id: e.id }));
 
       const item = el(
@@ -379,12 +384,12 @@ async function tickProgress() {
   for (const e of history) {
     if (e.state !== 'downloading') continue;
     let pct = null;
-    let label = 'İndiriliyor…';
+    let label = t('statusDownloading');
     if (e.downloadId != null) {
       const [d] = await chrome.downloads.search({ id: e.downloadId });
       if (d?.totalBytes > 0) pct = d.bytesReceived / d.totalBytes;
-      else if (d?.bytesReceived) label = `İndiriliyor… ${fmtSize(d.bytesReceived)}`;
-      if (e.kind === 'hls') label = 'Kaydediliyor…';
+      else if (d?.bytesReceived) label = t('statusDownloadingProgress', fmtSize(d.bytesReceived));
+      if (e.kind === 'hls') label = t('statusSaving');
     } else {
       const key = `progress:${e.id}`;
       const p = (await chrome.storage.session.get(key))[key];
@@ -394,14 +399,14 @@ async function tickProgress() {
     if (!item) continue;
     if (pct != null) {
       item.querySelector('.bar > div').style.width = `${Math.round(pct * 100)}%`;
-      if (e.kind !== 'hls' || e.downloadId == null) label = `İndiriliyor… %${Math.round(pct * 100)}`;
+      if (e.kind !== 'hls' || e.downloadId == null) label = t('statusDownloadingProgress', fmtPercent(pct));
     }
     item.querySelector('.h-status').textContent = label;
   }
 }
 
 $('#clear-history').addEventListener('click', () => {
-  if (confirm('Tüm indirme geçmişi silinsin mi? (İndirilen dosyalar silinmez.)')) send({ type: 'history-clear' });
+  if (confirm(t('confirmClearHistory'))) send({ type: 'history-clear' });
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -411,10 +416,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
 });
 
-// ---------------------------------------------------------------------------
-// Başlangıç
-// ---------------------------------------------------------------------------
-
+localizePage();
 history = (await chrome.storage.local.get('history')).history || [];
 renderHistory();
 setInterval(tickProgress, 600);

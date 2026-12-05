@@ -1,0 +1,158 @@
+{
+  "extName": {
+    "message": "Video Downloader",
+    "description": "Extension name (Chrome toolbar, extensions page, Web Store)."
+  },
+  "extDescription": {
+    "message": "Detects videos on the page. Pick the format and resolution, rename the file and download it. Keeps a download history.",
+    "description": "Extension description, max 132 characters."
+  },
+  "tabVideos": {
+    "message": "Videos",
+    "description": "Popup tab that lists videos found on the page."
+  },
+  "tabHistory": {
+    "message": "History",
+    "description": "Popup tab that lists past downloads."
+  },
+  "refresh": {
+    "message": "Refresh",
+    "description": "Button that rescans the current page."
+  },
+  "refreshTitle": {
+    "message": "Rescan the page",
+    "description": "Tooltip of the Refresh button."
+  },
+  "scanning": {
+    "message": "Scanning the page…",
+    "description": "Shown while the page is being scanned."
+  },
+  "clearHistory": {
+    "message": "Clear history",
+    "description": "Button that clears the whole download history."
+  },
+  "historyEmpty": {
+    "message": "Nothing downloaded yet.",
+    "description": "Shown when the history is empty."
+  },
+  "noActiveTab": {
+    "message": "No active tab found.",
+    "description": "Shown when there is no active tab."
+  },
+  "noVideos": {
+    "message": "No videos found on this page. Start playing the video, then click “Refresh”.",
+    "description": "Shown when no video was found. Must mention the Refresh button label."
+  },
+  "fileName": {
+    "message": "File name",
+    "description": "Tooltip of the file name field."
+  },
+  "labelFormat": {
+    "message": "Format",
+    "description": "Label of the format dropdown (MP4, WebM…)."
+  },
+  "labelQuality": {
+    "message": "Resolution",
+    "description": "Label of the resolution dropdown (1080p, 720p…)."
+  },
+  "download": {
+    "message": "Download",
+    "description": "Download button."
+  },
+  "qualityOriginal": {
+    "message": "Original",
+    "description": "Resolution option when the height is unknown."
+  },
+  "warnSeparateAudio": {
+    "message": "The audio of this stream is in a separate track, so the downloaded file may have no sound.",
+    "description": "Warning: the HLS stream has audio in a separate track."
+  },
+  "warnDrm": {
+    "message": "This stream is DRM-protected and can’t be downloaded.",
+    "description": "Warning: the stream is DRM-protected."
+  },
+  "warnLive": {
+    "message": "Live stream: only the part broadcast so far will be downloaded.",
+    "description": "Warning: the stream is live."
+  },
+  "statusDownloading": {
+    "message": "Downloading…",
+    "description": "Download state."
+  },
+  "statusDownloadingProgress": {
+    "message": "Downloading… $1",
+    "description": "Download state with progress. $1 = size or percentage."
+  },
+  "statusSaving": {
+    "message": "Saving…",
+    "description": "HLS download is being written to disk."
+  },
+  "statusComplete": {
+    "message": "Completed",
+    "description": "Download state."
+  },
+  "statusCancelled": {
+    "message": "Cancelled",
+    "description": "Download state."
+  },
+  "statusError": {
+    "message": "Error: $1",
+    "description": "Download state. $1 = error message."
+  },
+  "historyCount_one": {
+    "message": "$1 download",
+    "description": "Number of downloads in history (singular). $1 = count."
+  },
+  "historyCount_other": {
+    "message": "$1 downloads",
+    "description": "Number of downloads in history (plural). $1 = count. Add _few/_many keys if your language needs them."
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Cancel a running download."
+  },
+  "showInFolder": {
+    "message": "Show in folder",
+    "description": "Reveal the downloaded file in the file manager."
+  },
+  "sourcePage": {
+    "message": "Source page",
+    "description": "Link to the page the video was downloaded from."
+  },
+  "removeFromHistory": {
+    "message": "Remove from history",
+    "description": "Tooltip of the × button on a history entry."
+  },
+  "confirmClearHistory": {
+    "message": "Clear the entire download history? (Downloaded files won’t be deleted.)",
+    "description": "Confirmation dialog before clearing the history."
+  },
+  "errUnknown": {
+    "message": "unknown",
+    "description": "Used as $1 in statusError when the error is unknown."
+  },
+  "errDownloadInterrupted": {
+    "message": "Download interrupted",
+    "description": "Error: the browser interrupted the download."
+  },
+  "errInterruptedRestart": {
+    "message": "Interrupted because the browser restarted",
+    "description": "Error: an HLS download stopped because the browser or extension restarted."
+  },
+  "errNoStream": {
+    "message": "No stream found",
+    "description": "Error: the HLS master playlist has no streams."
+  },
+  "errNoSegments": {
+    "message": "The playlist has no video segments",
+    "description": "Error: the HLS playlist has no segments."
+  },
+  "errDrm": {
+    "message": "This stream is protected by DRM or an unsupported encryption",
+    "description": "Error: the stream uses DRM or unsupported encryption."
+  },
+  "errInvalidPlaylist": {
+    "message": "Not a valid M3U8 playlist",
+    "description": "Error: the file is not a valid M3U8 playlist."
+  }
+}

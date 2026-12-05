@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "動画ダウンローダー"
+  },
+  "extDescription": {
+    "message": "ページ内の動画を検出します。形式と解像度を選び、ファイル名を変更してダウンロードできます。ダウンロード履歴も保存します。"
+  },
+  "tabVideos": {
+    "message": "動画"
+  },
+  "tabHistory": {
+    "message": "履歴"
+  },
+  "refresh": {
+    "message": "更新"
+  },
+  "refreshTitle": {
+    "message": "ページを再スキャン"
+  },
+  "scanning": {
+    "message": "ページをスキャンしています…"
+  },
+  "clearHistory": {
+    "message": "履歴を消去"
+  },
+  "historyEmpty": {
+    "message": "まだ何もダウンロードしていません。"
+  },
+  "noActiveTab": {
+    "message": "アクティブなタブが見つかりません。"
+  },
+  "noVideos": {
+    "message": "このページに動画が見つかりません。動画を再生してから「更新」をクリックしてください。"
+  },
+  "fileName": {
+    "message": "ファイル名"
+  },
+  "labelFormat": {
+    "message": "形式"
+  },
+  "labelQuality": {
+    "message": "解像度"
+  },
+  "download": {
+    "message": "ダウンロード"
+  },
+  "qualityOriginal": {
+    "message": "オリジナル"
+  },
+  "warnSeparateAudio": {
+    "message": "このストリームの音声は別トラックのため、ダウンロードしたファイルに音声が入らない場合があります。"
+  },
+  "warnDrm": {
+    "message": "このストリームは DRM で保護されているため、ダウンロードできません。"
+  },
+  "warnLive": {
+    "message": "ライブ配信: これまでに配信された部分のみダウンロードされます。"
+  },
+  "statusDownloading": {
+    "message": "ダウンロード中…"
+  },
+  "statusDownloadingProgress": {
+    "message": "ダウンロード中… $1"
+  },
+  "statusSaving": {
+    "message": "保存中…"
+  },
+  "statusComplete": {
+    "message": "完了"
+  },
+  "statusCancelled": {
+    "message": "キャンセル済み"
+  },
+  "statusError": {
+    "message": "エラー: $1"
+  },
+  "historyCount_one": {
+    "message": "$1 件のダウンロード"
+  },
+  "historyCount_other": {
+    "message": "$1 件のダウンロード"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "showInFolder": {
+    "message": "フォルダに表示"
+  },
+  "sourcePage": {
+    "message": "元のページ"
+  },
+  "removeFromHistory": {
+    "message": "履歴から削除"
+  },
+  "confirmClearHistory": {
+    "message": "ダウンロード履歴をすべて消去しますか？（ダウンロード済みのファイルは削除されません）"
+  },
+  "errUnknown": {
+    "message": "不明"
+  },
+  "errDownloadInterrupted": {
+    "message": "ダウンロードが中断されました"
+  },
+  "errInterruptedRestart": {
+    "message": "ブラウザの再起動により中断されました"
+  },
+  "errNoStream": {
+    "message": "ストリームが見つかりません"
+  },
+  "errNoSegments": {
+    "message": "プレイリストに動画セグメントがありません"
+  },
+  "errDrm": {
+    "message": "このストリームは DRM または未対応の暗号化で保護されています"
+  },
+  "errInvalidPlaylist": {
+    "message": "有効な M3U8 プレイリストではありません"
+  }
+}

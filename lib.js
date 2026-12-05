@@ -1,6 +1,3 @@
-// Popup, arka plan ve offscreen belgesinin ortak kullandığı yardımcılar.
-
-/** Dosya adında kullanılamayan karakterleri temizler (uzantı hariç ad). */
 export function sanitizeName(name) {
   return (
     String(name || '')
@@ -22,11 +19,6 @@ function parseAttrs(str) {
 
 const afterColon = (line) => line.slice(line.indexOf(':') + 1);
 
-/**
- * Bir M3U8 metnini ayrıştırır.
- * Ana liste  -> { type: 'master', variants: [{ url, width, height, bandwidth, separateAudio }] }
- * Medya liste -> { type: 'media', segments: [{ url, range, key, map, seq }], duration, endList, container }
- */
 export function parsePlaylist(text, baseUrl) {
   const lines = text
     .replace(/^﻿/, '')
@@ -34,7 +26,7 @@ export function parsePlaylist(text, baseUrl) {
     .map((l) => l.trim())
     .filter(Boolean);
   if (!lines.length || !lines[0].startsWith('#EXTM3U')) {
-    throw new Error('Geçerli bir M3U8 listesi değil');
+    throw new Error('errInvalidPlaylist');
   }
   const abs = (u) => new URL(u, baseUrl).href;
 

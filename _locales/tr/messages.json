@@ -1,0 +1,119 @@
+{
+  "extName": {
+    "message": "Video İndirici"
+  },
+  "extDescription": {
+    "message": "Sayfadaki videoları algılar; format ve çözünürlük seçip, dosya adını düzenleyerek indirmenizi sağlar. İndirme geçmişi tutar."
+  },
+  "tabVideos": {
+    "message": "Videolar"
+  },
+  "tabHistory": {
+    "message": "Geçmiş"
+  },
+  "refresh": {
+    "message": "Yenile"
+  },
+  "refreshTitle": {
+    "message": "Sayfayı yeniden tara"
+  },
+  "scanning": {
+    "message": "Sayfa taranıyor…"
+  },
+  "clearHistory": {
+    "message": "Geçmişi temizle"
+  },
+  "historyEmpty": {
+    "message": "Henüz bir şey indirilmedi."
+  },
+  "noActiveTab": {
+    "message": "Etkin sekme bulunamadı."
+  },
+  "noVideos": {
+    "message": "Bu sayfada video bulunamadı. Videoyu oynatmaya başlayıp “Yenile”ye basın."
+  },
+  "fileName": {
+    "message": "Dosya adı"
+  },
+  "labelFormat": {
+    "message": "Format"
+  },
+  "labelQuality": {
+    "message": "Çözünürlük"
+  },
+  "download": {
+    "message": "İndir"
+  },
+  "qualityOriginal": {
+    "message": "Orijinal"
+  },
+  "warnSeparateAudio": {
+    "message": "Bu yayında ses ayrı bir akışta; inen dosya sessiz olabilir."
+  },
+  "warnDrm": {
+    "message": "Bu yayın DRM ile korunuyor; indirilemez."
+  },
+  "warnLive": {
+    "message": "Canlı yayın: yalnızca şu ana kadarki bölüm indirilir."
+  },
+  "statusDownloading": {
+    "message": "İndiriliyor…"
+  },
+  "statusDownloadingProgress": {
+    "message": "İndiriliyor… $1"
+  },
+  "statusSaving": {
+    "message": "Kaydediliyor…"
+  },
+  "statusComplete": {
+    "message": "Tamamlandı"
+  },
+  "statusCancelled": {
+    "message": "İptal edildi"
+  },
+  "statusError": {
+    "message": "Hata: $1"
+  },
+  "historyCount_one": {
+    "message": "$1 indirme"
+  },
+  "historyCount_other": {
+    "message": "$1 indirme"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "showInFolder": {
+    "message": "Klasörde göster"
+  },
+  "sourcePage": {
+    "message": "Kaynak sayfa"
+  },
+  "removeFromHistory": {
+    "message": "Geçmişten kaldır"
+  },
+  "confirmClearHistory": {
+    "message": "Tüm indirme geçmişi silinsin mi? (İndirilen dosyalar silinmez.)"
+  },
+  "errUnknown": {
+    "message": "bilinmiyor"
+  },
+  "errDownloadInterrupted": {
+    "message": "İndirme kesildi"
+  },
+  "errInterruptedRestart": {
+    "message": "Tarayıcı yeniden başladığı için yarıda kesildi"
+  },
+  "errNoStream": {
+    "message": "Akış bulunamadı"
+  },
+  "errNoSegments": {
+    "message": "Listede video parçası yok"
+  },
+  "errDrm": {
+    "message": "Bu yayın DRM / desteklenmeyen şifreleme ile korunuyor"
+  },
+  "errInvalidPlaylist": {
+    "message": "Geçerli bir M3U8 listesi değil"
+  }
+}

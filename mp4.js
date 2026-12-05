@@ -1,8 +1,3 @@
-// Parçalı (fragmented) MP4'ü normal, tek parça MP4'e çevirir.
-// Parçalı dosyada süre ve örnek tabloları başta bulunmadığı için birçok oynatıcı
-// süreyi gösteremez / görüntüyü açamaz. Burada moof/trun kutuları okunup klasik
-// moov (stts, ctts, stss, stsc, stsz, co64) tabloları üretilir; veri yeniden kodlanmaz.
-
 const view = (u8) => new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
 const u64 = (dv, o) => dv.getUint32(o) * 2 ** 32 + dv.getUint32(o + 4);
 
@@ -43,7 +38,6 @@ function box(type, ...parts) {
   return out;
 }
 
-/** Sayı dizisini big-endian 32 bit kelimelere çevirir (negatifler ikiye tümleyen). */
 function words(arr) {
   const out = new Uint8Array(arr.length * 4);
   const dv = view(out);
@@ -53,7 +47,6 @@ function words(arr) {
 
 const table = (type, header, entries) => box(type, words(header.concat(entries)));
 
-/** [a, a, b] -> [2, a, 1, b] */
 function rle(arr) {
   const out = [];
   let prev;
@@ -70,7 +63,6 @@ function rle(arr) {
   return out;
 }
 
-/** mvhd / tkhd / mdhd kutusunun kopyasını, süre alanı güncellenmiş olarak döndürür. */
 function withDuration(raw, type, duration) {
   const out = raw.slice();
   const dv = view(out);
@@ -137,11 +129,6 @@ function parseInit(init) {
   };
 }
 
-/**
- * @param {Uint8Array} init       ftyp+moov içeren başlangıç parçası
- * @param {Uint8Array[]} fragments moof+mdat çiftleri içeren parçalar (sıralı)
- * @returns {Uint8Array[]} Blob'a verilecek parçalar: ftyp, moov, mdat başlığı, veri...
- */
 export function defragment(init, fragments) {
   const info = parseInit(init);
   const tracks = new Map(
@@ -152,7 +139,7 @@ export function defragment(init, fragments) {
   );
 
   const payloads = [];
-  let cursor = 0; // yeni mdat içindeki konum
+  let cursor = 0;
 
   for (const frag of fragments) {
     const dv = view(frag);
@@ -191,7 +178,6 @@ export function defragment(init, fragments) {
           }
           if (tf & 0x20) dFlags = dv.getUint32(o);
 
-          // Zaman çizelgesi: parçalar arası boşluk varsa önceki örneği uzat.
           const tfdt = find(frag, 'tfdt', traf.body, traf.end);
           const t = tfdt ? (frag[tfdt.body] === 1 ? u64(dv, tfdt.body + 4) : dv.getUint32(tfdt.body + 4)) : tr.clock;
           if (tr.first === null) {
@@ -305,7 +291,6 @@ export function defragment(init, fragments) {
 
       const parts = [withDuration(t.tkhd, 'tkhd', delay + shown)];
       if (delay > 0) {
-        // Boş başlangıç düzenlemesi: bu iz diğerinden geç başlıyor (ses/görüntü eşzamanı).
         parts.push(box('edts', table('elst', [0, 2], [delay, -1, 0x10000, shown, 0, 0x10000])));
       }
       parts.push(
@@ -320,7 +305,7 @@ export function defragment(init, fragments) {
   const big = cursor + 8 > 0xffffffff;
   const mdatHead = new Uint8Array(big ? 16 : 8);
   const mdv = view(mdatHead);
-  mdatHead.set([0x6d, 0x64, 0x61, 0x74], 4); // 'mdat'
+  mdatHead.set([0x6d, 0x64, 0x61, 0x74], 4);
   if (big) {
     mdv.setUint32(0, 1);
     mdv.setUint32(8, Math.floor((cursor + 16) / 2 ** 32));
@@ -329,7 +314,6 @@ export function defragment(init, fragments) {
     mdv.setUint32(0, cursor + 8);
   }
 
-  // moov boyutu ofset değerlerinden bağımsız (co64 sabit genişlik): önce ölç, sonra gerçek ofsetle üret.
   const moovSize = buildMoov(0).byteLength;
   const moov = buildMoov(ftyp.byteLength + moovSize + mdatHead.byteLength);
   return [ftyp, moov, mdatHead, ...payloads];
