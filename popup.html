@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Video İndirici</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-view="videos" role="tab">Videolar</button>
+        <button class="tab" data-view="history" role="tab">Geçmiş</button>
+      </nav>
+      <button id="refresh" class="ghost" title="Sayfayı yeniden tara">Yenile</button>
+    </header>
+
+    <main>
+      <section id="videos" class="view">
+        <p class="hint" id="videos-status">Sayfa taranıyor…</p>
+        <div id="video-list"></div>
+      </section>
+
+      <section id="history" class="view" hidden>
+        <div class="history-head">
+          <span id="history-count" class="muted"></span>
+          <button id="clear-history" class="ghost danger">Geçmişi temizle</button>
+        </div>
+        <p class="hint" id="history-empty" hidden>Henüz bir şey indirilmedi.</p>
+        <div id="history-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
